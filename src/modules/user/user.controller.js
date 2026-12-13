@@ -7,7 +7,7 @@ const router = Router();
 
 router.post("/url", auth ,createUrl);
 router.get("/:profileName" , getUserProfileByProfileName);
-router.get("/" , auth ,getAllUsers);
+router.get("/" , auth , allowedTo(role.MANGER , role.ADMIN) , getAllUsers);
 router.delete("/:userId", auth , allowedTo(role.MANGER , role.ADMIN) ,deleteUser);
 
 export default router;
