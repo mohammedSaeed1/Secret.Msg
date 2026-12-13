@@ -43,12 +43,12 @@ export const getMessageById = async (req , res) =>{
 export const deleteMessage = async (req , res) =>{
     const {messageId} = req.params;
     const message = await Message.findOne({ _id: messageId});
-     if(message){
+     if(message && message.receiverId == req.currentUser.userId){
      const message = await Message.findByIdAndDelete(messageId);
      message ?  res.status(200).json({message:"success"}):
      res.status(500).json({message:"something went wrong !!"})
      }
      else{
-        res.status(404).json({message:"message not found !!"})
+        res.status(404).json({message:"message not found or you are not the owner of the message"});
      }
 } 
