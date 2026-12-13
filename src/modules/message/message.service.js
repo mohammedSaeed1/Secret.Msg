@@ -14,14 +14,16 @@ export const sendMessage = async (req , res) => {
 }
 
 export const getAllMessages = async (req , res) => {
-     const {userId} = req.params;
+     const userId = req.currentUser.userId;
+     
       const user = await User.findById(userId);
      if(user){
-       const message = await Message.find({receiverId:user._id});
-     res.status(200).json({message:"success",message});
+       const messages = await Message.find({receiverId:user._id});
+       if(messages.length < 1) return res.status(404).json({message : "No messages available for this user"});
+       res.status(200).json({message:"success",messages});
      }
      else{
-    res.status(404).json({message:"User is not found !!"});
+      res.status(404).json({message:"User is not found !!"});
      }
 }
 

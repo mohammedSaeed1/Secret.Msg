@@ -5,7 +5,7 @@ const router = Router();
 
 router.post('/',sendMessage);
 router.get('/:messageId' , auth,getMessageById);
-router.get('/:userId' , auth ,getAllMessages);
+router.get('/' , auth ,getAllMessages);
 router.delete('/:messageId', auth ,deleteMessage);
 
 
