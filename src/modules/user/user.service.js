@@ -13,9 +13,8 @@ export const createUrl = async (req, res) => {
   }
 
 }
-export const getUserDataByURL = async (req, res) => {
-  const { url } = req.body;
-  const [, , , profileName] = url.split("/");
+export const getUserProfileByProfileName = async (req, res) => {
+  const { profileName } = req.params;
   const userData = await User.findOne({ profileName });
   userData ? res.status(200).json({ message: "success", userData }) :
     res.status(404).json({ message: "user not found !!!" })
