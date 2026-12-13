@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import role from "../../utlits/roles.js"
 
 const userSchema = new mongoose.Schema({
     name:{
@@ -24,10 +25,9 @@ const userSchema = new mongoose.Schema({
     },
     role:{
         type: String,
-        enum: ['user', 'admin'],
-        default : 'user'
+        enum: [ role.MANGER , role.ADMIN , role.USER],
+        default : role.USER
     }
-
 },{
     timestamps: true
 })

@@ -27,10 +27,9 @@ export const getAllUsers = async (req, res) => {
 }
 
 export const deleteUser = async (req, res) => {
-  const { userId } = req.user;
+  const { userId } = req.params;
   const user = await User.findById(userId);
   if (!user) return res.status(404).json({ message: "user not found !!!!" });
-
   await User.findByIdAndDelete(userId);
   res.status(200).json({ message: "user deleted successfully" });
 }

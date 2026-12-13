@@ -6,13 +6,13 @@ export const auth = (req, res, next) => {
     const token = authorization.split(" ")[1];
     
       
-    const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
-
-    if (decodedToken) {
-        // req.userToken = decodedToken;
+    const currentUser = jwt.verify(token, process.env.JWT_SECRET);
+    
+    if (currentUser) {
+        req.currentUser = currentUser;
         next();
     }
     else{
-        res.status(401).json({message : "You are not authoriozed to do this action"});
+        res.status(400).json({message : "Try again with correct information"});
     }
 }
